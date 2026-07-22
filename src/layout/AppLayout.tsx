@@ -1,22 +1,4 @@
-import {
-    faAnglesLeft,
-    faBars,
-    faCloudArrowUp,
-    faCogs,
-    faDisplay,
-    faDownLong,
-    faHeart,
-    faHexagonNodes,
-    faHouseChimneyUser,
-    faLink,
-    faList,
-    faMobileVibrate,
-    faPlug,
-    faQuestionCircle,
-    faTableCellsLarge,
-    faTableColumns,
-    faWaveSquare,
-} from "@fortawesome/free-solid-svg-icons";
+import { faAnglesLeft, faBars, faPlug, faQuestionCircle } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { type JSX, memo, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -48,24 +30,8 @@ const AppLayout = memo(({ children }: AppLayoutProps) => {
         store2.set(SIDEBAR_COLLAPSED_KEY, sidebarCollapsed);
     }, [sidebarCollapsed]);
 
-    const links = useMemo(
-        () => [
-            { to: "/", icon: faHouseChimneyUser, title: t(($) => $.home) },
-            { to: "/dashboard", icon: faTableColumns, title: t(($) => $.dashboard) },
-            { to: "/devices", icon: faPlug, title: t(($) => $.devices) },
-            { to: "/groups", icon: faTableCellsLarge, title: t(($) => $.groups) },
-            { to: "/reporting", icon: faDownLong, title: t(($) => $.reporting) },
-            { to: "/bindings", icon: faLink, title: t(($) => $.bindings) },
-            { to: "/ota", icon: faCloudArrowUp, title: t(($) => $.ota) },
-            { to: "/touchlink", icon: faMobileVibrate, title: t(($) => $.touchlink) },
-            { to: "/network", icon: faHexagonNodes, title: t(($) => $.network) },
-            { to: "/logs", icon: faList, title: t(($) => $.logs) },
-            { to: "/activity", icon: faWaveSquare, title: t(($) => $.activity) },
-            { to: "/settings", icon: faCogs, title: t(($) => $.settings) },
-            { to: "/frontend-settings", icon: faDisplay, title: t(($) => $.frontend_settings) },
-        ],
-        [t],
-    );
+    // 기능 제한 커스텀: 디바이스 목록만 노출 (나머지 메뉴 항목 제거)
+    const links = useMemo(() => [{ to: "/devices", icon: faPlug, title: t(($) => $.devices) }], [t]);
 
     const onSidebarLinkClick = () => {
         // don't change sidebar state on lg and up
@@ -155,15 +121,6 @@ const AppLayout = memo(({ children }: AppLayoutProps) => {
                                 <LanguageSwitcher />
                                 <ThemeSwitcher />
                             </div>
-
-                            <ul className={`menu w-full p-2 gap-2 ${sidebarCollapsed ? "hidden lg:hidden" : ""}`}>
-                                <li>
-                                    <NavLink to="/contribute" className="btn btn-sm btn-outline btn-secondary" onClick={onSidebarLinkClick}>
-                                        <FontAwesomeIcon icon={faHeart} />
-                                        {t(($) => $.contribute)}
-                                    </NavLink>
-                                </li>
-                            </ul>
                         </nav>
                     </aside>
                 </div>

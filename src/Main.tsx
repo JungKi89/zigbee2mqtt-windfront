@@ -12,22 +12,9 @@ import { LoginPage } from "./pages/LoginPage.js";
 import { useAppStore } from "./store.js";
 import { startWebSocketManager } from "./websocket/WebSocketManager.js";
 
-const HomePage = lazy(async () => await import("./pages/HomePage.js"));
+// 기능 제한 커스텀: 디바이스 목록/상세 페이지만 로드 (나머지 페이지는 라우트에서 제외)
 const DevicesPage = lazy(async () => await import("./pages/DevicesPage.js"));
 const DevicePage = lazy(async () => await import("./pages/DevicePage.js"));
-const DashboardPage = lazy(async () => await import("./pages/Dashboard.js"));
-const NetworkPage = lazy(async () => await import("./pages/NetworkPage.js"));
-const GroupsPage = lazy(async () => await import("./pages/GroupsPage.js"));
-const GroupPage = lazy(async () => await import("./pages/GroupPage.js"));
-const ReportingPage = lazy(async () => await import("./pages/ReportingPage.js"));
-const BindingsPage = lazy(async () => await import("./pages/BindingsPage.js"));
-const OtaPage = lazy(async () => await import("./pages/OtaPage.js"));
-const TouchlinkPage = lazy(async () => await import("./pages/TouchlinkPage.js"));
-const LogsPage = lazy(async () => await import("./pages/LogsPage.js"));
-const ActivityPage = lazy(async () => await import("./pages/ActivityPage.js"));
-const SettingsPage = lazy(async () => await import("./pages/SettingsPage.js"));
-const FrontendSettingsPage = lazy(async () => await import("./pages/FrontendSettingsPage.js"));
-const ContributePage = lazy(async () => await import("./pages/ContributePage.js"));
 
 function App() {
     const authRequired = useAppStore(useShallow((s) => s.authRequired.some((v) => v === true)));
@@ -53,23 +40,11 @@ function App() {
                     }
                 >
                     <Routes>
-                        <Route path="/dashboard" element={<DashboardPage />} />
                         <Route path="/devices" element={<DevicesPage />} />
                         <Route path="/device/:sourceIdx/:deviceId/:tab?" element={<DevicePage />} />
-                        <Route path="/groups" element={<GroupsPage />} />
-                        <Route path="/group/:sourceIdx/:groupId/:tab?" element={<GroupPage />} />
-                        <Route path="/reporting" element={<ReportingPage />} />
-                        <Route path="/bindings" element={<BindingsPage />} />
-                        <Route path="/ota" element={<OtaPage />} />
-                        <Route path="/touchlink" element={<TouchlinkPage />} />
-                        <Route path="/network/:sourceIdx?" element={<NetworkPage />} />
-                        <Route path="/logs/:sourceIdx?" element={<LogsPage />} />
-                        <Route path="/activity" element={<ActivityPage />} />
-                        <Route path="/settings/:sourceIdx?/:tab?/:subTab?" element={<SettingsPage />} />
-                        <Route path="/frontend-settings" element={<FrontendSettingsPage />} />
-                        <Route path="/contribute" element={<ContributePage />} />
-                        <Route path="/" element={<HomePage />} />
-                        <Route path="*" element={<HomePage />} />
+                        {/* 기능 제한 커스텀: 루트/미매칭 경로는 모두 디바이스 목록으로 */}
+                        <Route path="/" element={<DevicesPage />} />
+                        <Route path="*" element={<DevicesPage />} />
                     </Routes>
                 </Suspense>
             </AppLayout>
